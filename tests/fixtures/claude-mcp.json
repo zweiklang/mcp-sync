@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/path/to/mcp-server.js", "--project-key", "VRL"],
+      "env": {}
+    }
+  }
+}

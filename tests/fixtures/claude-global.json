@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "env": {}
+    },
+    "figma": {
+      "type": "http",
+      "url": "http://127.0.0.1:3845/mcp"
+    }
+  },
+  "projects": {
+    "/home/user/my-project": {
+      "mcpServers": {
+        "craft-docs": {
+          "type": "http",
+          "url": "https://mcp.craft.do/links/abc/mcp",
+          "headers": {
+            "Authorization": "Bearer secret123"
+          }
+        }
+      }
+    }
+  }
+}
