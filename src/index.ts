@@ -1,12 +1,12 @@
 import { Command } from "commander";
 import chalk from "chalk";
-import { readClaudeGlobal, readClaudeMcp } from "./readers/claude.js";
 import { readCodexConfig } from "./readers/codex.js";
 import { writeCodexConfig, serializeForCodex } from "./writers/codex.js";
 import { writeClaudeGlobal } from "./writers/claude.js";
 import { diffServers } from "./diff.js";
+import { loadClaudeServers } from "./loader.js";
 import { CLAUDE_GLOBAL_CONFIG, CLAUDE_MCP_CONFIG, CODEX_GLOBAL_CONFIG } from "./utils.js";
-import type { McpServer, SyncResult } from "./types.js";
+import type { SyncResult } from "./types.js";
 
 const program = new Command();
 
@@ -44,29 +44,6 @@ export function printDiff(result: SyncResult): void {
   if (result.added.length === 0 && result.conflicts.length === 0) {
     console.log(chalk.green("\n  Everything is in sync!"));
   }
-}
-
-/**
- * Load and deduplicate Claude MCP servers from all sources.
- * Later sources (user-level, project-level) override earlier ones (global).
- * Exported for testing.
- */
-export async function loadClaudeServers(
-  globalPath: string,
-  mcpPath: string,
-  projectMcp?: string,
-): Promise<McpServer[]> {
-  const [global, mcp, project] = await Promise.all([
-    readClaudeGlobal(globalPath),
-    readClaudeMcp(mcpPath, "user"),
-    projectMcp ? readClaudeMcp(projectMcp, "project") : Promise.resolve([]),
-  ]);
-  // Deduplicate by name, later sources win
-  const map = new Map<string, McpServer>();
-  for (const s of [...global, ...mcp, ...project]) {
-    map.set(s.name, s);
-  }
-  return [...map.values()];
 }
 
 // --- claude-to-codex ---
