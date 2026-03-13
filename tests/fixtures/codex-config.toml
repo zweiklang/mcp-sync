@@ -1,0 +1,15 @@
+model = "gpt-5.4"
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+enabled = true
+
+[mcp_servers.context7.env]
+
+[mcp_servers.remote-api]
+url = "https://example.com/mcp"
+enabled = true
+
+[mcp_servers.remote-api.http_headers]
+X-Custom = "value"
