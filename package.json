@@ -1,0 +1,29 @@
+{
+  "name": "mcp-sync",
+  "version": "0.1.0",
+  "description": "Sync MCP server configs between Claude Code and Codex CLI",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcp-sync": "./bin/mcp-sync.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  },
+  "dependencies": {
+    "commander": "^13.0.0",
+    "smol-toml": "^1.3.0",
+    "chalk": "^5.4.0"
+  }
+}
